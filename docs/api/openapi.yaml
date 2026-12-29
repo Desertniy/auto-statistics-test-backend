@@ -1,0 +1,20 @@
+openapi: 3.0.3
+info:
+  title: Synthetic Sandbox contract
+  version: 1.0.0
+paths:
+  /receipt:
+    get:
+      operationId: readSyntheticReceipt
+      responses:
+        '200':
+          description: A synthetic receipt for contract tests.
+          content:
+            application/json:
+              schema:
+                type: object
+                required:
+                  - id
+                properties:
+                  id:
+                    type: string

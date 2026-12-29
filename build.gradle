@@ -1,0 +1,25 @@
+plugins {
+    id 'java'
+}
+
+def versionProperties = new Properties()
+file('version.properties').withInputStream { versionProperties.load(it) }
+version = versionProperties.getProperty('version')
+
+sourceSets {
+    verification {
+        compileClasspath += sourceSets.main.output
+        runtimeClasspath += sourceSets.main.output
+    }
+}
+
+def verifySynthetic = tasks.register('verifySynthetic', JavaExec) {
+    dependsOn tasks.named('verificationClasses')
+    classpath = sourceSets.verification.runtimeClasspath
+    mainClass = 'sandbox.SyntheticVerification'
+    systemProperty 'sandbox.version', project.version.toString()
+}
+
+tasks.named('check') {
+    dependsOn verifySynthetic
+}

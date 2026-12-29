@@ -1,0 +1,27 @@
+name: Synthetic backend CI
+
+on: [push]
+
+permissions:
+  contents: read
+
+jobs:
+  synthetic-backend-build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          persist-credentials: false
+      - uses: actions/setup-java@v5
+        with:
+          distribution: temurin
+          java-version: '17'
+      - run: ./gradlew --no-daemon clean build --console=plain
+      - name: Check synthetic CI policy
+        run: |
+          if test -f ci-reject.txt; then
+            sleep 35
+            echo 'Synthetic CI policy rejected this branch.'
+            exit 1
+          fi
